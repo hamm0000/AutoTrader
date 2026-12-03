@@ -13,6 +13,9 @@ github_oidc_subject = "repo:hamm0000@OWNER_ID/AutoTrader@REPOSITORY_ID:environme
 # Keep schedules disabled until ECR images and both secret values have been populated.
 schedules_enabled = false
 
+# 알림을 받을 실제 이메일 주소를 terraform.tfvars에 입력합니다.
+# failure_notification_email = "alerts@example.com"
+
 # After the release workflow publishes both images, copy the digests from its job summary.
 # app_image_digest      = "sha256:<64 lowercase hexadecimal characters>"
 # strategy_image_digest = "sha256:<64 lowercase hexadecimal characters>"

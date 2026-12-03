@@ -64,6 +64,13 @@ variable "schedules_enabled" {
   default     = false
 }
 
+variable "failure_notification_email" {
+  description = "Email address for scheduled task failure notifications."
+  type        = string
+  nullable    = false
+  sensitive   = true
+}
+
 variable "github_oidc_subject" {
   description = "Exact GitHub OIDC sub claim for the protected production environment."
   type        = string

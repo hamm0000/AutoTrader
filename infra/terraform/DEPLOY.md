@@ -73,6 +73,16 @@ cp -n terraform.tfvars.example terraform.tfvars
 chmod 600 terraform.tfvars
 ```
 
+`terraform.tfvars`에 실패 알림을 받을 이메일 주소를 입력합니다. 아래 예제 주소는 실제
+수신 주소로 바꿉니다.
+
+```hcl
+failure_notification_email = "alerts@example.com"
+```
+
+이메일 주소에는 기본값이 없습니다. 실제 주소를 예제 파일에 넣거나 Git에 커밋하지 않습니다.
+`sensitive` 설정으로 일반 출력에서는 가려지지만 state와 plan 파일에는 저장됩니다.
+
 GitHub 저장소 ID와 소유자 ID를 조회해 OIDC subject를 만듭니다.
 
 ```bash
@@ -124,10 +134,28 @@ terraform apply bootstrap.tfplan
 ```
 
 VPC, RDS, ECR, ECS, IAM, CloudWatch Logs, Secrets Manager secret과 비활성 Scheduler가
-생성됩니다. 이때부터 RDS 비용이 발생할 수 있습니다.
+생성됩니다. 실패 알림용 SNS 주제와 이메일 구독도 생성됩니다. 이때부터 RDS 비용이 발생할
+수 있습니다.
 
 Fargate Task는 실행할 때만 public IP를 받습니다. Task Security Group에는 inbound 규칙이
 없고, RDS는 public IP가 없는 private subnet에 배치됩니다.
+
+### 실패 알림 이메일 확인
+
+SNS가 보낸 확인 메일에서 `Confirm subscription`을 눌러 구독을 확인합니다. 구독이
+`PendingConfirmation`인 동안에는 알림을 받을 수 없습니다.
+
+구독을 확인한 뒤 테스트 메시지를 게시하고 이메일이 도착하는지 확인합니다.
+
+```bash
+aws sns publish \
+  --topic-arn "$(terraform output -raw task_failure_topic_arn)" \
+  --subject "AutoTrader notification test" \
+  --message "AutoTrader SNS email delivery test."
+```
+
+이 명령은 SNS 메시지만 게시하며 매매 Task를 실행하지 않습니다. 현재는 이메일 수신
+경로만 구성한 상태이고, Scheduler DLQ 알람과 ECS 실패 규칙은 이후에 연결합니다.
 
 ## 6. 비밀값 입력
 

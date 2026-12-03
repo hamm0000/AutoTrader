@@ -70,6 +70,11 @@ output "task_stopped_event_rule_name" {
   value       = aws_cloudwatch_event_rule.task_stopped.name
 }
 
+output "task_failure_topic_arn" {
+  description = "SNS topic for scheduled task failure notifications."
+  value       = aws_sns_topic.task_failure.arn
+}
+
 output "paper_secret_arn" {
   description = "Secret container to populate with the four KIS paper-trading values."
   value       = aws_secretsmanager_secret.paper_trading.arn

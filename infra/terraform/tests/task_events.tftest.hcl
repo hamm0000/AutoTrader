@@ -34,7 +34,8 @@ mock_provider "aws" {
 }
 
 variables {
-  github_oidc_subject = "repo:owner@123/repository@456:environment:production"
+  github_oidc_subject        = "repo:owner@123/repository@456:environment:production"
+  failure_notification_email = "alerts@example.com"
 }
 
 run "cluster_task_history_preserves_events_with_scoped_log_access" {
